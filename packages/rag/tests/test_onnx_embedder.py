@@ -201,7 +201,7 @@ def test_find_onnx_file_fallback_to_root(tmp_path: Path) -> None:
 
 def test_find_onnx_file_raises_when_nothing(tmp_path: Path) -> None:
     e = OnnxEmbedder(model_name="test")
-    with pytest.raises(FileNotFoundError, match="No .onnx files found"):
+    with pytest.raises(FileNotFoundError, match=r"No \.onnx files found"):
         e._find_onnx_file(tmp_path)
 
 

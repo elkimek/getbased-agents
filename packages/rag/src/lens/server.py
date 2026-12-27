@@ -295,7 +295,7 @@ def create_app(config: LensConfig) -> FastAPI:
             return {"total_chunks": total, "documents": sources}
         except Exception:
             log.exception("Stats failed")
-            raise HTTPException(500, "Stats failed — see server logs")
+            raise HTTPException(500, "Stats failed — see server logs") from None
 
     def _delete_source(source: str) -> dict:
         """Delete every chunk for a given source in the active library."""
@@ -305,7 +305,7 @@ def create_app(config: LensConfig) -> FastAPI:
             return {"deleted_chunks": int(deleted)}
         except Exception:
             log.exception("Delete failed")
-            raise HTTPException(500, "Delete failed — see server logs")
+            raise HTTPException(500, "Delete failed — see server logs") from None
 
     @app.post("/sources/delete")
     async def delete_source_body_endpoint(
@@ -338,7 +338,7 @@ def create_app(config: LensConfig) -> FastAPI:
             return {"deleted_chunks": int(cleared)}
         except Exception:
             log.exception("Clear failed")
-            raise HTTPException(500, "Clear failed — see server logs")
+            raise HTTPException(500, "Clear failed — see server logs") from None
 
     @app.get("/models")
     async def models_endpoint(authorization: Optional[str] = Header(default=None)):
@@ -766,7 +766,7 @@ def create_app(config: LensConfig) -> FastAPI:
                             await _asyncio.wait_for(ingest_task, timeout=5.0)
                         except _asyncio.CancelledError:
                             log.debug("Cancelled while waiting for ingest task cleanup")
-                        except _asyncio.TimeoutError:
+                        except TimeoutError:
                             log.debug("Timed out waiting for ingest task cleanup")
                         except Exception as e:  # noqa: BLE001
                             log.debug("Ingest task cleanup failed: %s", e)
@@ -839,7 +839,7 @@ def create_app(config: LensConfig) -> FastAPI:
             # Registry raises ValueError for duplicate names — surface
             # as 409 Conflict so callers can distinguish "already exists"
             # from validation errors.
-            raise HTTPException(409, str(e))
+            raise HTTPException(409, str(e)) from None
         return {"library": lib, "state": registry.list()}
 
     @app.post("/libraries/{library_id}/activate")
@@ -851,7 +851,7 @@ def create_app(config: LensConfig) -> FastAPI:
         try:
             registry.activate(library_id)
         except ValueError as e:
-            raise HTTPException(404, str(e))
+            raise HTTPException(404, str(e)) from None
         return registry.list()
 
     @app.patch("/libraries/{library_id}")

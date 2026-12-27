@@ -14,7 +14,7 @@ class FakeShell:
     """Records every command + returns scripted responses. Tests match by
     command prefix for flexibility."""
 
-    def __init__(self, responses: "dict[tuple, CommandResult]" = None):
+    def __init__(self, responses: dict[tuple, CommandResult] | None = None):
         self.calls: "list[list[str]]" = []
         self.responses = responses or {}
 

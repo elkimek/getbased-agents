@@ -723,7 +723,6 @@ def test_two_libraries_same_model_share_embedder_instance(
     called for a given model."""
     calls: list[str] = []
 
-    from lens import embedder as emb_mod
     from lens import server as server_mod
 
     original = server_mod.create_embedder

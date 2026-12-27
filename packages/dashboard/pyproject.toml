@@ -11,17 +11,17 @@ license = "AGPL-3.0-or-later"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.165.0",
-    "uvicorn[standard]>=0.54.0",
-    "httpx>=0.27",
-    "typer>=0.29.2",
+    "uvicorn[standard]>=0.55.0",
+    "httpx>=0.29.0",
+    "typer>=0.29.3",
     "python-multipart>=0.0.34",
     # Security floor for transitive dependency also applies to PyPI installs.
-    "opentelemetry-api>=1.45.2",
+    "opentelemetry-api>=1.45.3",
     "getbased-mcp>=0.3.2",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0", "respx>=0.21", "httpx>=0.27"]
+test = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0", "respx>=0.21", "httpx>=0.29.0"]
 
 [project.scripts]
 getbased-dashboard = "getbased_dashboard.cli:app"
