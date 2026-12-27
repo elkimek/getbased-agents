@@ -25,6 +25,7 @@ dependencies = [
     "filelock>=4.3.2",
     "opentelemetry-api>=1.45.3",
     "setuptools>=84.2.1",
+    "transformers>=5.25.0",
 ]
 
 [project.optional-dependencies]

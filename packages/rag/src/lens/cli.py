@@ -90,7 +90,7 @@ def ingest(
             print(_json.dumps({"error": str(e)}))
         else:
             console.print(f"[red]Error:[/] {e}")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from None
 
     if json_out:
         print(_json.dumps(result))
@@ -136,7 +136,7 @@ def stats(json_out: bool = typer.Option(False, "--json", help="Emit JSON")):
             print(_json.dumps({"error": str(e), "total_chunks": 0, "documents": []}))
         else:
             console.print(f"[red]Error:[/] {e}")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from None
 
     total_chunks = sum(d["chunks"] for d in docs)
     if json_out:

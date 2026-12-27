@@ -310,14 +310,14 @@ async def _stdio_probe(cfg: DashboardConfig, timeout_s: float = 10.0) -> dict:
             try:
                 proc.terminate()
                 await asyncio.wait_for(proc.wait(), timeout=2.0)
-            except (ProcessLookupError, asyncio.TimeoutError):
+            except (ProcessLookupError, TimeoutError):
                 try:
                     proc.kill()
                 except ProcessLookupError:
                     return
                 try:
                     await asyncio.wait_for(proc.wait(), timeout=2.0)
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     # Zombie — the OS will reap it eventually. Don't
                     # block the request thread on a hung child.
                     return
@@ -327,7 +327,7 @@ async def _stdio_probe(cfg: DashboardConfig, timeout_s: float = 10.0) -> dict:
             init_resp, list_resp = await asyncio.wait_for(
                 _do_probe(), timeout=timeout_s
             )
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return {"ok": False, "error": f"MCP didn't respond within {timeout_s}s"}
         except json.JSONDecodeError:
             return {"ok": False, "error": "MCP returned invalid JSON"}

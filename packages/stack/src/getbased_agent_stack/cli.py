@@ -245,8 +245,8 @@ def _print_linger_hint(strict: bool) -> None:
     # Headless + no linger = services die on logout. This is the "silent
     # breakage after reboot" failure mode.
     print("  ⚠ linger: off AND no GUI session detected (headless).")
-    print(f"    Without linger, rag + dashboard will stop as soon as this SSH session ends.")
-    print(f"    Run this once, then re-enable with `systemctl --user start getbased-rag.service`:")
+    print("    Without linger, rag + dashboard will stop as soon as this SSH session ends.")
+    print("    Run this once, then re-enable with `systemctl --user start getbased-rag.service`:")
     print(f"      sudo loginctl enable-linger {user}")
 
 
